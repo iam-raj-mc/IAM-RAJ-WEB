@@ -3,311 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IAM RAJ WEB</title>
+<title>IAM RAJ - Official Website</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{background:#222;color:#fff;min-height:100vh}
-  .top{padding:28px 15px 5px;text-align:center;position:relative}
-  .top h1{font-size:54px;color:#00bfff;letter-spacing:2px;text-shadow:0 4px 0 #003d5c, 0 0 25px rgba(0,191,255,.5);line-height:1}
-  .top p{color:#00ff00;font-size:19px;font-weight:700;margin-top:4px;text-shadow:1px 1px 0 #000}
-  .home-btn{position:absolute;top:15px;right:15px;background:#0000ff;color:yellow;border:none;padding:11px 18px;font-size:16px;font-weight:800;cursor:pointer;border-radius:6px;box-shadow:0 4px 15px rgba(0,0,255,.5)}
-  .home-btn:hover{background:#1a1aff}
-  .page{display:none;padding:15px 15px 50px;max-width:620px;margin:auto}
-  .page.active{display:block;animation:fade .3s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-  .page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .page-title{font-size:36px;font-weight:900;line-height:1.1}
-  .page-title.blue{color:#8a7dff;text-shadow:2px 2px 0 #000}
-  .page-title.yellow{color:yellow;text-shadow:2px 2px 0 #000}
-  .green{color:#00ff00;font-size:32px;font-weight:900;text-align:center;margin:18px 0 28px;text-shadow:2px 2px 0 #000}
-  .about-text{color:yellow;font-size:22px;font-weight:700;text-align:center;line-height:1.55;margin:35px 0 40px;text-shadow:1px 1px 0 #000}
-  .ip-box{background:#2e2e2e;border:2px dashed #00ff00;border-radius:12px;padding:15px;text-align:center;margin-bottom:30px}
-  .ip-box b{color:#fff;font-size:18px}
-  .ip-box span{color:#00ff00;font-size:18px;font-weight:800}
-  .big-btn{display:block;background:#0000ff;color:yellow;text-decoration:none;text-align:center;font-size:30px;font-weight:800;padding:22px 10px;margin:16px 0;border-radius:8px;box-shadow:0 6px 0 #0000aa, 0 10px 20px rgba(0,0,0,.4);transition:.15s}
-  .big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0000aa}
-  .small-btn{display:flex;justify-content:space-between;align-items:center;background:#0000ff;color:yellow;text-decoration:none;font-size:26px;font-weight:800;padding:17px 18px;margin:13px 0;border-radius:8px;box-shadow:0 4px 0 #0000aa}
-  .small-btn:active{transform:translateY(3px)}
-  .small-btn i{font-style:normal;font-size:18px;opacity:.8}
-  .search{width:100%;padding:14px 16px;border-radius:10px;border:2px solid #0000ff;background:#1a1a1a;color:yellow;font-size:18px;font-weight:700;outline:none;margin-bottom:5px}
-  .search::placeholder{color:#888}
-  .count{text-align:center;color:#aaa;font-size:14px;margin:10px 0 20px}
-  .type-area{width:100%;height:280px;background:#111;color:yellow;font-size:21px;padding:18px;border:3px solid #0000ff;border-radius:12px;outline:none;resize:none;line-height:1.6}
-  .row{display:flex;gap:12px}
-  .row .big-btn{flex:1;font-size:20px;padding:15px 5px}
-  .footer{text-align:center;color:#666;font-size:13px;padding:20px}
-  .keyboard{background:#111;border:3px solid #0000ff;border-radius:14px;padding:10px;margin-top:15px;user-select:none}
-  .k-row{display:flex;gap:5px;justify-content:center;margin-bottom:6px}
-  .k-key{flex:1;background:#2b2b2b;color:#fff;border:none;border-bottom:3px solid #000;border-radius:8px;padding:14px 0;font-size:17px;font-weight:800;cursor:pointer;min-width:0}
-  .k-key:active{background:#0000ff;color:yellow;transform:translateY(2px)}
-  .k-key.wide{flex:1.6;background:#333}
-  .k-key.wider{flex:2.2;background:#333}
-  .k-key.space{flex:4;background:#333}
-  .k-key.shift-on{background:#00ff00;color:#000}
-  .k-key.active-shift{background:#00ff00;color:#000}
-  /* Back toast - NEW ONLY */
-  #backToast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:#000;color:yellow;padding:12px 20px;border-radius:50px;border:2px solid #0000ff;font-weight:800;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:999;white-space:nowrap}
-  #backToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media(max-width:500px){.top h1{font-size:42px}.big-btn{font-size:26px}.small-btn{font-size:22px}.green{font-size:28px}.k-key{padding:13px 0;font-size:15px}}
+  body{
+    min-height:100vh;
+    color:#fff;
+    overflow-x:hidden;
+    background: #0a0a1a;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(0,100,255,.35) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(150,0,255,.35) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(0,255,200,.12) 0%, transparent 50%),
+      linear-gradient(180deg,#0a0a1a 0%,#12002e 50%,#0a0a1a 100%);
+    background-attachment:fixed;
+  }
+
+  /* Floating particles */
+  .particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .particles span{position:absolute;bottom:-20px;background:#fff;border-radius:50%;opacity:.5;animation:floatUp linear infinite}
+  @keyframes floatUp{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
+
+  .container{position:relative;z-index:1;max-width:600px;margin:auto;padding:20px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+
+  /* Top Welcome */
+  .welcome{
+    display:flex;align-items:center;gap:8px;
+    font-size:20px;font-weight:800;
+    color:#a78bfa;
+    text-shadow:0 0 12px #7c3aed, 0 2px 0 #000;
+    animation:slideDown .8s ease;
+  }
+  .welcome .logo{font-size:28px;filter:drop-shadow(0 0 8px #a855f7);animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Center Title */
+  .hero{text-align:center;margin:35px 0 10px;position:relative}
+  .arrow-wrap{position:relative;display:inline-block;padding:5px 10px}
+  /* Arrow line behind */
+  .arrow-wrap::before{
+    content:"";position:absolute;left:-10px;right:-10px;top:50%;height:2px;
+    background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8);
+    clip-path:polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 8% 50%);
+    opacity:.9;
+  }
+  .arrow-wrap::after{
+    content:"";position:absolute;left:-10px;right:-10px;top:50%;transform:translateY(22px);height:2px;
+    background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8);
+    clip-path:polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 8% 50%);
+    opacity:.9;
+  }
+  .main-title{
+    position:relative;z-index:2;
+    font-size:78px;font-weight:900;letter-spacing:2px;line-height:1;
+    color:transparent;
+    -webkit-text-stroke:2.5px #c084fc;
+    text-shadow:0 0 25px #a855f7, 0 0 45px #7c3aed, 0 5px 0 rgba(0,0,0,.4);
+    animation:floatTitle 3s ease-in-out infinite, glowPulse 2s ease-in-out infinite;
+  }
+  @keyframes floatTitle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.02)}}
+  @keyframes glowPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+  .subtitle{margin-top:12px;color:#d1d5db;font-size:15px;font-weight:600;letter-spacing:.5px}
+  .subtitle b{color:#00ff88}
+
+  /* Buttons */
+  .links{margin-top:35px;display:flex;flex-direction:column;gap:16px;animation:fadeUp .8s ease .2s both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .link-btn{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    text-decoration:none;color:#fff;
+    background:linear-gradient(90deg,#0000ff 0%,#4c00ff 50%,#6d00cc 100%);
+    padding:20px 15px;border-radius:16px;
+    font-size:24px;font-weight:800;
+    box-shadow:0 10px 25px rgba(0,0,255,.45), inset 0 1px 0 rgba(255,255,255,.35);
+    border:1px solid rgba(255,255,255,.25);
+    transition:.2s;position:relative;overflow:hidden;
+  }
+  .link-btn::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:.5s}
+  .link-btn:hover::after{left:130%}
+  .link-btn:active{transform:scale(.97) translateY(2px);box-shadow:0 5px 15px rgba(0,0,255,.4)}
+  .link-btn .icon{font-size:28px;flex-shrink:0}
+  .link-btn small{display:block;font-size:12px;font-weight:600;opacity:.85;letter-spacing:.5px}
+  .link-btn.youtube{background:linear-gradient(90deg,#ff0000,#cc0000)}
+  .link-btn.whatsapp{background:linear-gradient(90deg,#00a884,#008069)}
+  .link-btn.facebook{background:linear-gradient(90deg,#1877F2,#0d5ac1)}
+  .link-btn.minecraft{background:linear-gradient(90deg,#2e9e00,#1a6b00)}
+
+  .footer{margin-top:auto;padding-top:30px;text-align:center;color:#777;font-size:13px}
+  .footer b{color:#a78bfa}
+
+  @media(max-width:500px){
+    .main-title{font-size:62px}
+    .link-btn{font-size:21px;padding:18px 12px}
+    .welcome{font-size:18px}
+  }
 </style>
 </head>
 <body>
 
-<!-- ============ HOME ============ -->
-<div id="home" class="page active">
-  <div class="top">
-    <h1>IAM RAJ WEB</h1>
-    <p>Minecraft content creator on YouTube.</p>
-    <button class="home-btn" onclick="show('home')">Home</button>
-  </div>
-  <br><br>
-  <a class="big-btn" href="#" onclick="show('about');return false;">IAM RAJ SOCIALS</a>
-  <a class="big-btn" href="#" onclick="show('apks');return false;">Minecraft Apks</a>
-  <a class="big-btn" href="#" onclick="show('downloads');return false;">Download links</a>
-  <a class="big-btn" href="#" onclick="show('typewriter');return false;">Typewriter</a>
-  <div class="footer">© 2026 IAM RAJ WEB • Made for Fans</div>
-</div>
+<div class="particles" id="particles"></div>
 
-<!-- ============ IAM RAJ SOCIALS ============ -->
-<div id="about" class="page">
-  <div class="page-head">
-    <div class="page-title blue">IAM RAJ SOCIALS</div>
-    <button class="home-btn" style="position:static" onclick="show('home')">Home</button>
-  </div>
-  <div class="about-text">
-    I'm a small Minecraft content creator,<br>
-    I make Minecraft videos daily to grow<br>
-    my channel. And join my server to play<br>
-    with me, the ip "play.minecraft.smp"
-  </div>
-  <div class="ip-box">
-    <b>Server IP:</b> <span id="ipText">play.minecraft.smp</span><br><br>
-    <button onclick="copyIP()" style="background:#00ff00;border:none;padding:10px 20px;border-radius:8px;font-weight:800;cursor:pointer">📋 Copy IP</button>
-  </div>
-  <a class="big-btn" style="font-size:27px" href="https://youtube.com/@iam_raj_mc" target="_blank">Subscribe me on YouTube</a>
-  <a class="big-btn" style="font-size:27px" href="https://chat.whatsapp.com/YOUR_LINK" target="_blank">Join WhatsApp group</a>
-  <a class="big-btn" style="font-size:27px" href="https://facebook.com/YOUR_PAGE" target="_blank">Follow Facebook page</a>
-</div>
+<div class="container">
+  <!-- TOP -->
+  <div class="welcome"><span class="logo">✦</span> Welcome to Raj's website</div>
 
-<!-- ============ APKS - 15 TA ============ -->
-<div id="apks" class="page">
-  <div class="page-head">
-    <div class="page-title yellow">Minecraft apks</div>
-    <button class="home-btn" style="position:static" onclick="show('home')">Home</button>
-  </div>
-  <div class="green">Direct download no ads</div>
-  <input class="search" placeholder="🔍 Search Apk..." onkeyup="filter(this,'apkList')">
-  <div class="count" id="apkCount">15 Apks Available</div>
-  <div id="apkList">
-    <a class="small-btn" href="https://www.link1.com" target="_blank">Apk -link-1 <i>⬇</i></a>
-    <a class="small-btn" href="https://mcpedl.org/minecraft-pe-1-21-132-apk/" target="_blank">Minecraft bedrock 1.21.132<i>⬇</i></a>
-    <a class="small-btn" href="https://www.link3.com" target="_blank">Apk -link-3 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link4.com" target="_blank">Apk -link-4 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link5.com" target="_blank">Apk -link-5 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link6.com" target="_blank">Apk -link-6 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link7.com" target="_blank">Apk -link-7 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link8.com" target="_blank">Apk -link-8 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link9.com" target="_blank">Apk -link-9 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link10.com" target="_blank">Apk -link-10 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link11.com" target="_blank">Apk -link-11 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link12.com" target="_blank">Apk -link-12 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link13.com" target="_blank">Apk -link-13 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link14.com" target="_blank">Apk -link-14 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link15.com" target="_blank">Apk -link-15 <i>⬇</i></a>
-  </div>
-</div>
-
-<!-- ============ DOWNLOADS - 15 TA ============ -->
-<div id="downloads" class="page">
-  <div class="page-head">
-    <div class="page-title yellow">Download links</div>
-    <button class="home-btn" style="position:static" onclick="show('home')">Home</button>
-  </div>
-  <div class="green">Direct download no ads</div>
-  <input class="search" placeholder="🔍 Search File..." onkeyup="filter(this,'dlList')">
-  <div class="count">15 Files Available</div>
-  <div id="dlList">
-    <a class="small-btn" href="https://www.link1.com" target="_blank">Download -link-1 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link2.com" target="_blank">Download -link-2 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link3.com" target="_blank">Download -link-3 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link4.com" target="_blank">Download -link-4 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link5.com" target="_blank">Download -link-5 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link6.com" target="_blank">Download -link-6 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link7.com" target="_blank">Download -link-7 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link8.com" target="_blank">Download -link-8 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link9.com" target="_blank">Download -link-9 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link10.com" target="_blank">Download -link-10 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link11.com" target="_blank">Download -link-11 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link12.com" target="_blank">Download -link-12 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link13.com" target="_blank">Download -link-13 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link14.com" target="_blank">Download -link-14 <i>⬇</i></a>
-    <a class="small-btn" href="https://www.link15.com" target="_blank">Download -link-15 <i>⬇</i></a>
-  </div>
-</div>
-
-<!-- ============ TYPEWRITER + QWERTY KEYBOARD ============ -->
-<div id="typewriter" class="page">
-  <div class="page-head">
-    <div class="page-title yellow">Typewriter</div>
-    <button class="home-btn" style="position:static" onclick="show('home')">Home</button>
-  </div>
-  <div class="green" style="font-size:26px">Type anything...</div>
-  <textarea id="typeBox" class="type-area" placeholder="Ekhane type koro..." readonly inputmode="none" onfocus="this.blur()" onclick="this.blur()"></textarea>
-  <div class="row">
-    <a class="big-btn" href="#" onclick="copyText();return false;">Copy Text</a>
-    <a class="big-btn" href="#" onclick="clearText();return false;">Clear</a>
-  </div>
-  <div id="wordCount" style="text-align:center;color:#aaa;margin-top:10px">0 Words | 0 Characters</div>
-
-  <!-- QWERTY KEYBOARD -->
-  <div class="keyboard" id="keyboard">
-    <div class="k-row">
-      <button class="k-key" onclick="pressKey('1')">1</button>
-      <button class="k-key" onclick="pressKey('2')">2</button>
-      <button class="k-key" onclick="pressKey('3')">3</button>
-      <button class="k-key" onclick="pressKey('4')">4</button>
-      <button class="k-key" onclick="pressKey('5')">5</button>
-      <button class="k-key" onclick="pressKey('6')">6</button>
-      <button class="k-key" onclick="pressKey('7')">7</button>
-      <button class="k-key" onclick="pressKey('8')">8</button>
-      <button class="k-key" onclick="pressKey('9')">9</button>
-      <button class="k-key" onclick="pressKey('0')">0</button>
+  <!-- CENTER TITLE - ANIMATED -->
+  <div class="hero">
+    <div class="arrow-wrap">
+      <div class="main-title">IAM RAJ</div>
     </div>
-    <div class="k-row">
-      <button class="k-key" onclick="pressKey('q')">q</button>
-      <button class="k-key" onclick="pressKey('w')">w</button>
-      <button class="k-key" onclick="pressKey('e')">e</button>
-      <button class="k-key" onclick="pressKey('r')">r</button>
-      <button class="k-key" onclick="pressKey('t')">t</button>
-      <button class="k-key" onclick="pressKey('y')">y</button>
-      <button class="k-key" onclick="pressKey('u')">u</button>
-      <button class="k-key" onclick="pressKey('i')">i</button>
-      <button class="k-key" onclick="pressKey('o')">o</button>
-      <button class="k-key" onclick="pressKey('p')">p</button>
-    </div>
-    <div class="k-row">
-      <button class="k-key" onclick="pressKey('a')">a</button>
-      <button class="k-key" onclick="pressKey('s')">s</button>
-      <button class="k-key" onclick="pressKey('d')">d</button>
-      <button class="k-key" onclick="pressKey('f')">f</button>
-      <button class="k-key" onclick="pressKey('g')">g</button>
-      <button class="k-key" onclick="pressKey('h')">h</button>
-      <button class="k-key" onclick="pressKey('j')">j</button>
-      <button class="k-key" onclick="pressKey('k')">k</button>
-      <button class="k-key" onclick="pressKey('l')">l</button>
-    </div>
-    <div class="k-row">
-      <button class="k-key wide" id="shiftBtn" onclick="toggleShift()">⇧ Shift</button>
-      <button class="k-key" onclick="pressKey('z')">z</button>
-      <button class="k-key" onclick="pressKey('x')">x</button>
-      <button class="k-key" onclick="pressKey('c')">c</button>
-      <button class="k-key" onclick="pressKey('v')">v</button>
-      <button class="k-key" onclick="pressKey('b')">b</button>
-      <button class="k-key" onclick="pressKey('n')">n</button>
-      <button class="k-key" onclick="pressKey('m')">m</button>
-      <button class="k-key wide" onclick="backspace()">⌫</button>
-    </div>
-    <div class="k-row">
-      <button class="k-key" onclick="pressKey(',')">,</button>
-      <button class="k-key space" onclick="pressKey(' ')">Space</button>
-      <button class="k-key" onclick="pressKey('.')">.</button>
-      <button class="k-key" onclick="pressKey('?')">?</button>
-      <button class="k-key" onclick="pressKey('!')">!</button>
-      <button class="k-key wider" onclick="pressKey('\n')">⏎ Enter</button>
-    </div>
+    <div class="subtitle">Minecraft Content Creator • <b>Daily Videos</b></div>
   </div>
-</div>
 
-<div id="backToast">Press back again to exit</div>
+  <!-- BUTTONS - CHANGE LINKS HERE -->
+  <div class="links">
+    <a class="link-btn youtube" href="https://www.youtube.com/@iam_raj_mc" target="_blank">
+      <span class="icon">▶️</span>
+      <span>Subscribe to YouTube<small>Watch daily Minecraft videos</small></span>
+    </a>
+
+    <a class="link-btn whatsapp" href="https://chat.whatsapp.com/DAN4S6p8Jao9f2wS9Um0VM?s=cl&p=a&iam=2" target="_blank">
+      <span class="icon">💬</span>
+      <span>Join WhatsApp group<small>Chat & play with fans</small></span>
+    </a>
+
+    <a class="link-btn facebook" href="https://www.facebook.com/pratik.hasan.2025" target="_blank">
+      <span class="icon">👍</span>
+      <span>Follow Facebook page<small>Updates & shorts</small></span>
+    </a>
+
+    <a class="link-btn minecraft" href="https://play.minecraft.smp" target="_blank">
+      <span class="icon">⛏️</span>
+      <span>Play poor Minecraft<small>play Minecraft that made with html</small></span>
+    </a>
+  </div>
+
+  <div class="footer">© 2026 IAM RAJ • Made for Fans </div>
+</div>
 
 <script>
-let currentPage='home';
-function show(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  currentPage=id;
-  window.scrollTo(0,0);
-  // Back button er jonno history te push - NEW ONLY
-  if(history.state===null || history.state.page!==id){
-    history.pushState({page:id}, '', '#'+id);
+  // Particles create
+  let box=document.getElementById('particles');
+  for(let i=0;i<35;i++){
+    let s=document.createElement('span');
+    let size=Math.random()*4+2;
+    s.style.width=size+'px'; s.style.height=size+'px';
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(Math.random()*6+5)+'s';
+    s.style.animationDelay=(Math.random()*5)+'s';
+    s.style.background = ['#fff','#a78bfa','#00ff88','#00bfff'][Math.floor(Math.random()*4)];
+    box.appendChild(s);
   }
-}
-function copyIP(){
-  navigator.clipboard.writeText(document.getElementById('ipText').innerText);
-  alert('IP Copied! play.minecraft.smp');
-}
-function filter(input,listId){
-  let v=input.value.toLowerCase();
-  document.querySelectorAll('#'+listId+' a').forEach(a=>{
-    a.style.display = a.textContent.toLowerCase().includes(v) ? 'flex' : 'none';
-  });
-}
-let box=document.getElementById('typeBox');
-box.addEventListener('input',updateCount);
-function updateCount(){
-  let t=box.value.trim();
-  let w=t ? t.split(/\s+/).length : 0;
-  document.getElementById('wordCount').innerText = w+' Words | '+box.value.length+' Characters';
-}
-function copyText(){ navigator.clipboard.writeText(box.value); alert('Copied!'); }
-function clearText(){ box.value=''; document.getElementById('wordCount').innerText='0 Words | 0 Characters'; }
-let isShift=false;
-function toggleShift(){
-  isShift=!isShift;
-  document.getElementById('shiftBtn').classList.toggle('shift-on',isShift);
-  document.querySelectorAll('#keyboard .k-key').forEach(k=>{
-    let txt=k.innerText;
-    if(txt.length===1 && /[a-zA-Z]/.test(txt)){
-      k.innerText = isShift ? txt.toUpperCase() : txt.toLowerCase();
-      k.setAttribute('onclick', "pressKey('"+k.innerText.toLowerCase()+"')");
-    }
-  });
-}
-function pressKey(ch){
-  if(isShift && /[a-z]/.test(ch)){ ch=ch.toUpperCase(); toggleShift(); }
-  box.value += ch;
-  updateCount();
-}
-function backspace(){
-  box.value = box.value.slice(0,-1);
-  updateCount();
-}
-box.addEventListener('touchstart', function(e){ e.preventDefault(); }, {passive:false});
-
-// ===== PHONE BACK BUTTON LOGIC - NEW ONLY =====
-let lastBackTime=0;
-let toastTimer=null;
-function showToast(){
-  let t=document.getElementById('backToast');
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove('show'),2000);
-}
-// Page load e home ke history te rakho, jate 1st back e exit na hoy
-history.replaceState({page:'home'}, '', '#home');
-history.pushState({page:'home'}, '', '#home');
-
-window.addEventListener('popstate', function(e){
-  let now=Date.now();
-  // Jodi Home e na thako -> Home e pathao, exit korbe na
-  if(currentPage!=='home'){
-    show('home');
-    // Abar ekta history entry push kore rakho jate porer back o dhora jay
-    history.pushState({page:'home'}, '', '#home');
-    return;
-  }
-  // Jodi Home e thako ->
-  if(now - lastBackTime < 2000){
-    // 2nd bar 2 sec er vitore -> exit korte dao, kichu korbo na
-    // Browser nijei back jabe / close hobe
-    return;
-  } else {
-    // 1st bar -> exit atkaw, toast dekhao
-    lastBackTime=now;
-    showToast();
-    history.pushState({page:'home'}, '', '#home');
-  }
-});
 </script>
 </body>
-</html>
+   </html>
